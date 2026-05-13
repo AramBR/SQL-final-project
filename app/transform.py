@@ -46,7 +46,7 @@ def transform(raw_rows: list[dict[str, list]]) -> dict:
 
     for row in raw_rows:
         host_id = _int(row["host_id"])
-        host_name = _str(row["host_name"])
+        host_name = _str(row["host_name"]) or "UNKNOWN"
 
         if host_id not in hosts:
             hosts[host_id] = {"host_id": host_id, "host_name": host_name}
@@ -64,7 +64,7 @@ def transform(raw_rows: list[dict[str, list]]) -> dict:
         listings.append(
             {
                 "id": _int(row["id"]),
-                "name": _str(row["name"]),
+                "name": _str(row["name"]) or "UNKNOWN",
                 "host_id": host_id,
                 "nbhd_key": nbhd_key,
                 "latitude": _float(row["latitude"]),
