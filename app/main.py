@@ -5,13 +5,15 @@ from pathlib import Path
 from extract import extract
 from transform import transform
 from load import load
+from dotenv import load_dotenv
+import os
 
 DB_CONFIG = {
-    "host": "localhost",
-    "port": 5432,
-    "dbname": "airbnb",
-    "user": "postgres",
-    "password": "your_password",
+    "host": os.getenv("DB_HOST"),
+    "port": int(os.getenv("DB_PORT")),
+    "dbname": os.getenv("DB_NAME"),
+    "user": os.getenv("DB_USER"),
+    "password": os.getenv("DB_PASSWORD"),
 }
 
 BASE_DIR = Path(__file__).parent.parent
